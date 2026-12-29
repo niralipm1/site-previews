@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Walkthrough Video — USA Construction Inc</title>
+  <style>
+    :root { --accent: #1B9E83; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: #f4f2ef;
+      background: radial-gradient(circle at 50% 0%, #242120 0%, #0e0d0d 72%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex; flex-direction: column;
+    }
+    main { width: min(1040px, calc(100% - 2rem)); margin: 0 auto; padding: 2.2rem 0 3rem; flex: 1; }
+    .top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 1.3rem; }
+    .eyebrow { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: #b9b1a9; margin: 0 0 0.42rem; }
+    h1 { margin: 0; font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 600; letter-spacing: -0.02em; }
+    .sub { margin: 0.3rem 0 0; color: #a79f97; font-size: 0.92rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.72rem 1.25rem; border-radius: 999px; font-size: 0.88rem; font-weight: 600;
+      text-decoration: none; border: 1px solid rgba(255,255,255,0.2); color: #fff;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+    .btn:hover { transform: translateY(-1px); background: rgba(255,255,255,0.08); }
+    .btn-primary { background: var(--accent); border-color: transparent; }
+    .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+    .switch {
+      display: inline-flex; gap: 0.25rem; padding: 0.25rem; border-radius: 999px;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+      margin-bottom: 1rem;
+    }
+    .sw {
+      border: 0; background: transparent; color: #cbc5bf; padding: 0.46rem 1.05rem;
+      border-radius: 999px; font-size: 0.84rem; font-weight: 600; cursor: pointer;
+    }
+    .sw.is-on { background: #fff; color: #161413; }
+    .frame {
+      position: relative; border-radius: 20px; overflow: hidden;
+      background: #000; border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 30px 90px rgba(0,0,0,0.62); padding: 0.55rem;
+    }
+    .frame.is-mobile { max-width: 390px; margin-inline: auto; border-radius: 28px; }
+    video { display: block; width: 100%; height: auto; border-radius: 14px; background: #000; }
+    .note {
+      margin-top: 1.2rem; display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem;
+      justify-content: space-between; align-items: center; color: #9c948c; font-size: 0.85rem;
+    }
+    .note a { color: #d8d0c8; }
+    footer { text-align: center; padding: 1.35rem 1rem; font-size: 0.78rem; color: #7a736c; border-top: 1px solid rgba(255,255,255,0.06); }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="top">
+      <div>
+        <p class="eyebrow">Website Preview Walkthrough</p>
+        <h1>USA Construction Inc</h1>
+        <p class="sub">North Port, Florida, US · Desktop &amp; mobile preview</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="./index.html">Open Live Preview ↗</a>
+        <a class="btn" href="mailto:niraliplaystore1@gmail.com?subject=Re%3A%20Website%20preview%20for%20USA%20Construction%20Inc">Reply by Email</a>
+      </div>
+    </div>
+    <div class="switch" role="tablist" aria-label="Recording view">
+      <button class="sw is-on" type="button" data-src="walkthrough-desktop.webm">Desktop</button>
+      <button class="sw" type="button" data-src="walkthrough-mobile.webm">Mobile</button>
+    </div>
+    <div class="frame" id="frame">
+      <video id="vid" src="walkthrough-desktop.webm" controls playsinline preload="metadata"></video>
+    </div>
+    <div class="note">
+      <span>Tip: click <strong>Open Live Preview</strong> above to test every button on desktop or phone.</span>
+      <span>Prepared by Nirali Motka · <a href="mailto:niraliplaystore1@gmail.com">niraliplaystore1@gmail.com</a></span>
+    </div>
+  </main>
+  <footer>Private preview link · Hosted independently for fast viewing</footer>
+  <script>
+    const v = document.getElementById('vid');
+    const frame = document.getElementById('frame');
+    document.querySelectorAll('.sw').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.sw').forEach(x => x.classList.remove('is-on'));
+      b.classList.add('is-on');
+      v.src = b.dataset.src;
+      frame.classList.toggle('is-mobile', b.dataset.src.includes('mobile'));
+      v.load(); v.play().catch(() => {});
+    }));
+  </script>
+</body>
+</html>
