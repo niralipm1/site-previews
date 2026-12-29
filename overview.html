@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Overview — 152 Website Rescue Pipeline</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f5f2;
+      --soft: #efebe6;
+      --card: #ffffff;
+      --ink: #221f1d;
+      --muted: #64584f;
+      --accent: #0f6e5b;
+      --warn: #9e3b24;
+      --taupe: #726155;
+      --border: #e3dcd4;
+      --fd: "Cormorant Garamond", Georgia, serif;
+      --fb: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: var(--fb); background: var(--bg); color: var(--ink);
+      line-height: 1.62; -webkit-font-smoothing: antialiased;
+    }
+    .wrap { width: min(1140px, calc(100% - 2.2rem)); margin-inline: auto; }
+    h1, h2, h3 { margin: 0; font-family: var(--fd); font-weight: 600; line-height: 1.08; letter-spacing: -0.01em; }
+    h1 { font-size: clamp(2.6rem, 5vw, 4.2rem); }
+    h1 em { font-style: italic; color: var(--taupe); }
+    h2 { font-size: clamp(1.9rem, 3.2vw, 2.7rem); margin-bottom: 0.45rem; }
+    p { margin: 0; }
+    a { color: inherit; }
+
+    .eyebrow {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 0.75rem;
+    }
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(247, 245, 242, 0.9); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .hdr { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand { font-family: var(--fd); font-size: 1.35rem; font-weight: 600; text-decoration: none; }
+    .nav { display: flex; gap: 1.4rem; font-size: 0.88rem; color: var(--muted); }
+    .nav a { text-decoration: none; }
+    .nav a:hover { color: var(--ink); }
+
+    .hero { padding: clamp(3rem, 6vw, 5rem) 0 3rem; }
+    .hero p.lead { margin-top: 1.2rem; max-width: 62ch; color: var(--muted); font-size: 1.05rem; }
+    .hero-btns { margin-top: 1.8rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.76rem 1.4rem;
+      border-radius: 999px; font-size: 0.88rem; font-weight: 600; text-decoration: none;
+      border: 1px solid var(--border); background: var(--card); transition: transform 0.18s ease, background 0.18s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--ink); }
+    .btn-dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .btn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .kpis {
+      display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.9rem;
+      margin-top: 2.5rem;
+    }
+    .kpi {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 1.2rem 1.1rem;
+    }
+    .kpi strong { display: block; font-family: var(--fd); font-size: 2.3rem; line-height: 1; }
+    .kpi.is-accent strong { color: var(--accent); }
+    .kpi.is-warn strong { color: var(--warn); }
+    .kpi span { display: block; margin-top: 0.35rem; font-size: 0.78rem; color: var(--muted); font-weight: 500; }
+
+    section { padding: clamp(3rem, 5vw, 4.4rem) 0; border-top: 1px solid rgba(227, 220, 212, 0.7); }
+    .sub { color: var(--muted); margin-bottom: 1.8rem; max-width: 65ch; }
+
+    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 1.45rem;
+    }
+    .num { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em; color: var(--taupe); margin-bottom: 0.5rem; }
+    .card h3 { font-size: 1.42rem; margin-bottom: 0.4rem; }
+    .card p { font-size: 0.9rem; color: var(--muted); }
+
+    .showcase-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .tag {
+      display: inline-block; padding: 0.2rem 0.65rem; border-radius: 999px; font-size: 0.7rem;
+      font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 0.65rem;
+      background: #fef2f2; color: var(--warn);
+    }
+    .tag-ok { background: #e8f5f1; color: var(--accent); }
+    .mini-links { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .mini-links a {
+      font-size: 0.8rem; font-weight: 600; text-decoration: none;
+      padding: 0.4rem 0.85rem; border-radius: 999px; border: 1px solid var(--border); background: var(--bg);
+    }
+    .mini-links a.pri { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .split { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 1.25rem; }
+    .bars { display: grid; gap: 0.72rem; }
+    .bar-row { display: grid; grid-template-columns: 205px 1fr 34px; align-items: center; gap: 0.75rem; font-size: 0.86rem; }
+    .bar-track { height: 10px; border-radius: 999px; background: var(--soft); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: var(--taupe); }
+    .bar-row strong { text-align: right; font-variant-numeric: tabular-nums; }
+
+    .tiers { display: grid; gap: 0.9rem; }
+    .tier {
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 1.15rem 1.3rem;
+    }
+    .tier strong { font-size: 1rem; display: block; }
+    .tier small { color: var(--muted); font-size: 0.84rem; }
+    .tier .cnt { font-family: var(--fd); font-size: 2rem; font-weight: 600; color: var(--accent); white-space: nowrap; }
+
+    .files { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; }
+    .file-card {
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+      padding: 1rem 1.25rem; background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; text-decoration: none; transition: border-color 0.18s ease;
+    }
+    .file-card:hover { border-color: var(--ink); }
+    .file-card strong { font-size: 0.93rem; display: block; }
+    .file-card span { font-size: 0.8rem; color: var(--muted); }
+
+    .checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.65rem; }
+    .checklist li {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 0.85rem 1.1rem; font-size: 0.92rem; display: flex; gap: 0.7rem; align-items: flex-start;
+    }
+    .dot { color: var(--accent); font-weight: 800; }
+
+    footer {
+      background: var(--ink); color: rgba(255,255,255,0.78); padding: 2.2rem 0;
+      margin-top: 2rem; font-size: 0.86rem; text-align: center;
+    }
+    @media (max-width: 980px) {
+      .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .steps, .showcase-grid, .split, .files { grid-template-columns: 1fr; }
+      .nav { display: none; }
+    }
+    @media (max-width: 560px) {
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .bar-row { grid-template-columns: 145px 1fr 28px; font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap hdr">
+      <a class="brand" href="#top">Created.app Rescue Overview</a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#pipeline">Pipeline</a>
+        <a href="#showcase">First Strike</a>
+        <a href="#breakdown">Categories &amp; Backend</a>
+        <a href="#files">Files</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+    <div class="hero">
+      <p class="eyebrow">29 December 2026 · Shutdown Deadline: 4 January 2027</p>
+      <h1>152 websites rescued, rebuilt &amp; <em>ready to pitch.</em></h1>
+      <p class="lead">
+        Anything (<code>*.created.app</code>) shuts down hosting on <strong>4 January 2027</strong> and deletes
+        projects on <strong>4 March</strong>. This workspace audited every lead, rescued real content &amp; photos,
+        rebuilt all 152 websites to the Gold Standard, recorded Desktop + Mobile walkthrough videos,
+        built an undeployed PostgreSQL backend starter, and organized everything into a 5-sheet Numbers workbook.
+      </p>
+      <div class="hero-btns">
+        <a class="btn btn-dark" href="Master-152-Business-Workbook.numbers">Open Master Numbers File</a>
+        <a class="btn btn-accent" href="https://niralipm1.github.io/site-001-fine-lines-aesthetics-ltd/watch.html" target="_blank" rel="noopener">Watch #001 Showcase ↗</a>
+        <a class="btn" href="OUTREACH-MASTER-TABLE.md">Full 152-Row Table</a>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><strong>152</strong><span>Gold-Standard Sites</span></div>
+        <div class="kpi is-accent"><strong>133</strong><span>Active Ready-to-Send</span></div>
+        <div class="kpi is-warn"><strong>19</strong><span>Cancelled / Archived</span></div>
+        <div class="kpi"><strong>304</strong><span>Desktop + Mobile Videos</span></div>
+        <div class="kpi"><strong>50</strong><span>Sites w/ Real Local Photos</span></div>
+        <div class="kpi is-accent"><strong>100%</strong><span>Playwright QA Passed</span></div>
+      </div>
+    </div>
+
+    <section id="pipeline">
+      <p class="eyebrow">How It Was Built</p>
+      <h2>The 6-step rescue pipeline</h2>
+      <p class="sub">Zero fluff, zero invented fake reviews, zero messages sent — everything verified end-to-end before outreach.</p>
+      <div class="steps">
+        <article class="card">
+          <div class="num">STEP 01</div>
+          <h3>Audit &amp; Domain Verification</h3>
+          <p>Scraped all 152 live URLs, pulled real emails, phones, WhatsApp links, Instagram/Facebook, and booking portals. Caught 18 businesses that already have separate live websites + 1 duplicate operator — cleanly marked <strong>CANCELLED</strong>.</p>
+        </article>
+        <article class="card">
+          <div class="num">STEP 02</div>
+          <h3>Rescue Assets Locally</h3>
+          <p>Deep-scraped subpages and public catalog APIs, downloaded <strong>143+ real photos</strong> across 50 sites off dying CloudFront/Uploadcare CDNs, and compressed oversized PNGs into fast local JPEGs.</p>
+        </article>
+        <article class="card">
+          <div class="num">STEP 03</div>
+          <h3>Gold-Standard Rebuilds</h3>
+          <p>Rebuilt every site with 10 distinct niche editorial palettes, Google Fonts, filterable services, real booking/payment portals (ANS, Calendly, Stripe, Revolut, Airbnb), enquiry drawers, Google Maps, and sticky mobile bars.</p>
+        </article>
+        <article class="card">
+          <div class="num">STEP 04</div>
+          <h3>Playwright QA &amp; Dual Videos</h3>
+          <p>Automated Chromium QA checked all 152 sites at <strong>1440×900</strong> and <strong>390×844</strong> (0 errors, 0 broken images, 0 overflow). Recorded <strong>304 walkthrough videos</strong> (152 Desktop + 152 Mobile).</p>
+        </article>
+        <article class="card">
+          <div class="num">STEP 05</div>
+          <h3>GitHub Pages + watch.html</h3>
+          <p>Published all 152 sites + 304 videos under <code>niralipm1</code> with branded dark-cinema <code>watch.html</code> pages featuring a <strong>Desktop / Mobile toggle</strong>, live site link, and one-tap reply button. Sender set to <strong>Nirali Motka</strong>.</p>
+        </article>
+        <article class="card">
+          <div class="num">STEP 06</div>
+          <h3>Backend Starter &amp; Workbook</h3>
+          <p>Created an undeployed Node/Express + PostgreSQL (Supabase RLS) backend seeded with all 152 businesses and <code>#001</code>'s real catalog, plus a styled 5-sheet <strong>Apple Numbers &amp; Excel</strong> master workbook.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="showcase">
+      <p class="eyebrow">Priority Wave 1</p>
+      <h2>Top First-Strike Targets</h2>
+      <p class="sub">Start with the 5 Tier-S leads whose real custom domains die on 4 January (or are suspended) plus benchmark #001.</p>
+      <div class="showcase-grid">
+        <article class="card">
+          <span class="tag tag-ok">Benchmark 100/100</span>
+          <h3>#001 Fine Lines Aesthetics</h3>
+          <p>Bespoke UK clinic site, 8 local photos, gallery lightbox, restored hours, fixed <code>"Hairmonious Home"</code> bug, and real <strong>ANS booking portal #9926</strong> wired live.</p>
+          <div class="mini-links">
+            <a class="pri" href="https://niralipm1.github.io/site-001-fine-lines-aesthetics-ltd/" target="_blank" rel="noopener">Live Site ↗</a>
+            <a href="https://niralipm1.github.io/site-001-fine-lines-aesthetics-ltd/watch.html" target="_blank" rel="noopener">Watch (D/M)</a>
+          </div>
+        </article>
+        <article class="card">
+          <span class="tag">Tier S · .ca dies Jan 4</span>
+          <h3>#003 Tap to Clean</h3>
+          <p>Real domain <code>taptoclean.ca</code> is hosted on <code>created.app</code> with title <code>"Homepage"</code>. Restaurant deep-cleaning in Ontario — WhatsApp + email ready.</p>
+          <div class="mini-links">
+            <a class="pri" href="https://niralipm1.github.io/site-003-tap-to-clean/" target="_blank" rel="noopener">Live Site ↗</a>
+            <a href="https://niralipm1.github.io/site-003-tap-to-clean/watch.html" target="_blank" rel="noopener">Watch (D/M)</a>
+          </div>
+        </article>
+        <article class="card">
+          <span class="tag">Tier S · .com.br dies Jan 4</span>
+          <h3>#013 Clínix Dentistry</h3>
+          <p>Real domain <code>clinixodontologia.com.br</code> runs on <code>created.app</code> (title <code>"Homepage"</code>). Fixed Brazil WhatsApp (<code>+55</code>) + email ready.</p>
+          <div class="mini-links">
+            <a class="pri" href="https://niralipm1.github.io/site-previews/013-cl-nix-dentistry/" target="_blank" rel="noopener">Live Site ↗</a>
+            <a href="https://niralipm1.github.io/site-previews/013-cl-nix-dentistry/watch.html" target="_blank" rel="noopener">Watch (D/M)</a>
+          </div>
+        </article>
+        <article class="card">
+          <span class="tag">Tier S · .co.uk dies Jan 4</span>
+          <h3>#149 EBC Partners</h3>
+          <p>Real UK domain <code>ecoburialchambers.co.uk</code> runs on <code>created.app</code>. Includes Revolut payment link discovered during deep scan.</p>
+          <div class="mini-links">
+            <a class="pri" href="https://niralipm1.github.io/site-previews/149-ebc-partners/" target="_blank" rel="noopener">Live Site ↗</a>
+            <a href="https://niralipm1.github.io/site-previews/149-ebc-partners/watch.html" target="_blank" rel="noopener">Watch (D/M)</a>
+          </div>
+        </article>
+        <article class="card">
+          <span class="tag">Tier S · .co.bw dies Jan 4</span>
+          <h3>#122 ZebraNet</h3>
+          <p>Real domain <code>zebranet.co.bw</code> runs on <code>created.app</code>. Upgraded with 7 real locally rescued photos + gallery lightbox + Instagram link.</p>
+          <div class="mini-links">
+            <a class="pri" href="https://niralipm1.github.io/site-previews/122-zebranet/" target="_blank" rel="noopener">Live Site ↗</a>
+            <a href="https://niralipm1.github.io/site-previews/122-zebranet/watch.html" target="_blank" rel="noopener">Watch (D/M)</a>
+          </div>
+        </article>
+        <article class="card">
+          <span class="tag">Tier S · Suspended</span>
+          <h3>#102 Kungwa Securities</h3>
+          <p>Main domain <code>kungwasecurities.co.bw</code> currently shows <strong>"Account Suspended"</strong> — highest immediate recovery pitch.</p>
+          <div class="mini-links">
+            <a class="pri" href="https://niralipm1.github.io/site-previews/102-kungwa-securities/" target="_blank" rel="noopener">Live Site ↗</a>
+            <a href="https://niralipm1.github.io/site-previews/102-kungwa-securities/watch.html" target="_blank" rel="noopener">Watch (D/M)</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="breakdown">
+      <p class="eyebrow">Architecture &amp; Scope</p>
+      <h2>Categories &amp; backend requirements</h2>
+      <p class="sub">Most small businesses don't need a custom server — matching each lead to the right tier keeps hosting near £0/mo and profit margins high.</p>
+      <div class="split">
+        <div class="card">
+          <h3 style="margin-bottom:1.1rem">10 Industry Categories (152 Total)</h3>
+          <div class="bars">
+            <div class="bar-row"><span>Tech, Apps &amp; Media</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><strong>25</strong></div>
+            <div class="bar-row"><span>Finance, Legal &amp; Consulting</span><div class="bar-track"><div class="bar-fill" style="width:88%"></div></div><strong>22</strong></div>
+            <div class="bar-row"><span>Cleaning, Home &amp; Trades</span><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div><strong>20</strong></div>
+            <div class="bar-row"><span>Food &amp; Hospitality</span><div class="bar-track"><div class="bar-fill" style="width:68%"></div></div><strong>17</strong></div>
+            <div class="bar-row"><span>Education &amp; Tutoring</span><div class="bar-track"><div class="bar-fill" style="width:68%"></div></div><strong>17</strong></div>
+            <div class="bar-row"><span>Property, Logistics &amp; Security</span><div class="bar-track"><div class="bar-fill" style="width:60%"></div></div><strong>15</strong></div>
+            <div class="bar-row"><span>Retail, Fashion &amp; Mfg</span><div class="bar-track"><div class="bar-fill" style="width:52%"></div></div><strong>13</strong></div>
+            <div class="bar-row"><span>Beauty, Aesthetics &amp; Wellness</span><div class="bar-track"><div class="bar-fill" style="width:40%"></div></div><strong>10</strong></div>
+            <div class="bar-row"><span>Events, Travel &amp; Community</span><div class="bar-track"><div class="bar-fill" style="width:28%"></div></div><strong>7</strong></div>
+            <div class="bar-row"><span>Health &amp; Medical</span><div class="bar-track"><div class="bar-fill" style="width:24%"></div></div><strong>6</strong></div>
+          </div>
+        </div>
+        <div class="tiers">
+          <div class="tier">
+            <div><strong>Tier 1 — NO Backend Needed</strong><small>Static HTML/CSS/JS + WhatsApp / Formspree (~£0/mo)</small></div>
+            <span class="cnt">70</span>
+          </div>
+          <div class="tier">
+            <div><strong>Tier 2 — Managed 3rd-Party Portal</strong><small>Square, Fresha, Cal.com, Stripe Links, ANS, Airbnb (~£0/mo fixed)</small></div>
+            <span class="cnt">65</span>
+          </div>
+          <div class="tier">
+            <div><strong>Tier 3 — Full Custom Backend</strong><small>Undeployed <code>backend/</code> Express + Supabase Postgres + RLS + Stripe webhooks</small></div>
+            <span class="cnt">17</span>
+          </div>
+          <div class="card" style="background:var(--soft)">
+            <p style="font-size:0.88rem"><strong>Reach-out channels harvested:</strong> Email <strong>119</strong> · WhatsApp <strong>121</strong> · Instagram <strong>13</strong> · Facebook <strong>9</strong> · Real portals/Linktree/TG <strong>16</strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="files">
+      <p class="eyebrow">Workspace Map</p>
+      <h2>Everything you need in one place</h2>
+      <p class="sub">All project files stay strictly under Nirali Motka (<code>niraliplaystore1@gmail.com</code>) with zero personal identity leaks.</p>
+      <div class="files">
+        <a class="file-card" href="Master-152-Business-Workbook.numbers">
+          <div><strong>Master-152-Business-Workbook.numbers</strong><span>5 tabs: Active (133), Cancelled (19), All 152, Backend Tiers, Summary &amp; IG</span></div>
+          <span>↗</span>
+        </a>
+        <a class="file-card" href="Master-152-Business-Workbook.xlsx">
+          <div><strong>Master-152-Business-Workbook.xlsx</strong><span>Styled Excel / Google Sheets copy with clickable links</span></div>
+          <span>↗</span>
+        </a>
+        <a class="file-card" href="OUTREACH-MASTER-TABLE.md">
+          <div><strong>OUTREACH-MASTER-TABLE.md</strong><span>Full 152-row matrix with channels, pitch angles &amp; confidence scores</span></div>
+          <span>↗</span>
+        </a>
+        <a class="file-card" href="leads/INDEX.md">
+          <div><strong>leads/INDEX.md</strong><span>10-category, 24-subcategory folder browser</span></div>
+          <span>↗</span>
+        </a>
+        <a class="file-card" href="backend/README.md">
+          <div><strong>backend/ (Undeployed Starter)</strong><span>Node/Express API + 13-table Supabase Postgres schema + 152-lead SQL seed</span></div>
+          <span>↗</span>
+        </a>
+        <a class="file-card" href="fine-lines-outreach.md">
+          <div><strong>fine-lines-outreach.md</strong><span>Ready-to-send email &amp; WhatsApp pitch for Lead #001</span></div>
+          <span>↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <p class="eyebrow">Before You Send</p>
+      <h2>Quick final checklist</h2>
+      <ul class="checklist">
+        <li><span class="dot">✓</span><span><strong>Start with Tab 1 (<code>Active Ready (133)</code>)</strong> in the Numbers workbook — the 18 leads with existing live sites + duplicate <code>#134</code> are quarantined in <code>Cancelled (19)</code>.</span></li>
+        <li><span class="dot">✓</span><span><strong>5-second check:</strong> glance at the 13 Instagram bios (tab 5) and do a quick Google search on <code>@gmail.com</code> leads in case they linked a new domain.</span></li>
+        <li><span class="dot">✓</span><span><strong>Payment &amp; ownership rule:</strong> set up Wise/Stripe/PayPal before Wave 1 replies, collect 50% upfront, and register domains/accounts in the client's own name.</span></li>
+        <li><span class="dot">✓</span><span><strong>Separate GitHub repos:</strong> <code>#001–#009</code> are in separate repos; all 152 are live on <code>niralipm1/site-previews</code>. Resume <code>scripts/deploy_separate_repos.py --start 10 --end 152</code> after cooldown if needed.</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      Prepared for <strong>Nirali Motka</strong> (niraliplaystore1@gmail.com) · GitHub Pages: <code>niralipm1/site-previews</code> · Zero emails or messages sent.
+    </div>
+  </footer>
+</body>
+</html>
